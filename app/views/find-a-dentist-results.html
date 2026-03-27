@@ -1,0 +1,257 @@
+{% extends 'layout.html' %}
+
+{% from "breadcrumb/macro.njk" import breadcrumb %}
+{% from "warning-callout/macro.njk" import warningCallout %}
+
+{% set mainClasses = "nhsuk-main-wrapper--s" %}
+
+
+{% block beforeContent %}
+{{
+ breadcrumb({
+    items: [
+      {
+        href: "#",
+        text: "Home"
+      },
+      {
+        href: "/a-z",
+        text: "NHS services"
+      },
+      {
+        href: "#",
+        text: "Dentists"
+      },
+      {
+        href: "/find-a-dentist",
+        text: "Find a dentist"
+      }
+    ]
+  })
+}}
+{% endblock %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-two-thirds">
+
+    <h1 id="main-title-h1">
+      Dentist near {{ data.location }}
+    </h1>
+
+    <div id="filtering-component">
+      <div id="panel-wrapper">
+        <div id="panel" style="background-color: white;">
+          <details class="nhsuk-details nhsuk-expander" id="details">
+            <summary class="nhsuk-details__summary" id="summary">
+              <span class="nhsuk-details__summary-text nhsuk-filter__summary-text">
+                <span id="filter-summary" class="nhsuk-filter__summary-primary-text">Filter by age</span>
+                <span id="num-filters" class="nhsuk-u-secondary-text-color">(0 applied)</span>
+              </span>
+            </summary>
+
+            <div id="filter-panel" class="nhsuk-details__text nhsuk-form-group__fieldset">
+              <form name="FilterForm" id="filter-form" method="get" aria-label="filter services form" action="/find-a-dentist-results">
+                <div id="filters" class="nhsuk-form-group">
+                  <input type="hidden" id="lat" name="latitude">
+                  <input type="hidden" id="lon" name="longitude">
+
+                  <fieldset class="nhsuk-fieldset nhsuk-u-margin-bottom-5">
+
+                    <!-- TODO: Convert these checkbox inputs to macros -->
+
+                    <div class="nhsuk-checkboxes nhsuk-u-margin-bottom-2">
+                      <div class="nhsuk-checkboxes__item form-group">
+                        <input type="checkbox" id="filter_option_0_0" name="SelectedFilter" value="DentistAcceptingChildren"
+                               class="nhsuk-checkboxes__input hidden-when-collapsed">
+                        <label for="filter_option_0_0" class="nhsuk-label nhsuk-checkboxes__label nhsuk-checkboxes__label-mobile-filter">
+                          Accepting children aged 17 or under
+                        </label>
+                      </div>
+                    </div>
+                    <div class="nhsuk-checkboxes nhsuk-u-margin-bottom-2">
+                      <div class="nhsuk-checkboxes__item form-group">
+                        <input type="checkbox" id="filter_option_0_1" name="SelectedFilter" value="DentistAcceptingAdults"
+                               class="nhsuk-checkboxes__input hidden-when-collapsed">
+                        <label for="filter_option_0_1" class="nhsuk-label nhsuk-checkboxes__label nhsuk-checkboxes__label-mobile-filter">
+                          Accepting adults aged 18 or over
+                        </label>
+                      </div>
+                    </div>
+                    <div class="nhsuk-checkboxes nhsuk-u-margin-bottom-2">
+                      <div class="nhsuk-checkboxes__item form-group">
+                        <input type="checkbox" id="filter_option_0_2" name="SelectedFilter" value="DentistAcceptingFreeCare"
+                               class="nhsuk-checkboxes__input hidden-when-collapsed">
+                        <label for="filter_option_0_2" class="nhsuk-label nhsuk-checkboxes__label nhsuk-checkboxes__label-mobile-filter">
+                          Accepting adults aged 18 or over entitled to free dental care
+                        </label>
+                      </div>
+                    </div>
+                  </fieldset>
+                </div>
+
+                <div id="filter-actions" class="nhsuk-u-margin-bottom-0 nhsuk-u-padding-top-2 nhsuk-u-margin-left-0 nhsuk-u-sticky-bottom nhsuk-u-justify-spaced">
+                  <div id="filter-apply" class="nhsuk-u-margin-bottom-0">
+                    <button class="nhsuk-button nhsuk-u-margin-bottom-4 hidden-when-collapsed" data-module="nhsuk-button" type="submit" id="apply-filters-button">Apply filter</button>
+                  </div>
+                  <div id="filter-link-actions" class="nhsuk-u-font-smaller nhsuk-u-margin-top-2">
+                    <a class="hidden-when-collapsed" id="clear-filter" href="/find-a-dentist-results">Clear filter</a>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    {{
+ warningCallout({
+  heading: "New NHS patients",
+  text: "Some dentists in England are accepting new NHS patients when availability allows."
+})
+    }}
+
+    <p id="distance_message_text_body" class="nhsuk-u-margin-top-6 nhsuk-u-margin-bottom-7">Your closest services are listed first</p>
+
+  </div>
+</div>
+
+
+
+<h2 id="within_0.5_miles__0"
+    class="grouping__name nhsuk-heading-l nhsuk-u-margin-top-7 nhsuk-u-margin-bottom-0 nhsuk-u-padding-top-0">
+  Within 0.5 miles
+</h2>
+<ol class="grouped_results nhsuk-grid-row nhsuk-card-group nhsuk-list results service-results">
+  <li id="result_item_0" class="results__item nhsuk-grid-column-full nhsuk-card-group__item">
+    <div class="nhsuk-card nhsuk-u-margin-bottom-1 nhsuk-u-margin-top-6">
+      <div class="nhsuk-card__content nhsuk-u-padding-6">
+
+
+
+
+        <p id="item_id_0" class="nhsuk-u-visually-hidden" aria-hidden="true">V003819</p>
+
+
+        <p id="item_org_type_id_0" class="nhsuk-u-visually-hidden" aria-hidden="true">DEN</p>
+
+
+
+        <h3 id="orgname_0" class="nhsuk-card__heading results__name nhsuk-u-padding-top-0 nhsuk-u-margin-bottom-3 nhsuk-heading-m">
+          The Dental House
+        </h3>
+
+        <div class="nhsuk-card__description">
+
+
+          <p id="address_0" class="nhsuk-list nhsuk-u-margin-bottom-3">
+            The Dental House, 6-12 Derby Lane, Old Swan, Liverpool, Merseyside, L13 3DL
+          </p>
+
+
+
+          <p id="phone_0" class="nhsuk-list nhsuk-u-margin-bottom-3">
+            <span id="phone_0_prefix">Phone:</span>
+            <a id="phone_0_link" href="tel:&#x2B;441512283643">0151 228 3643</a>
+          </p>
+
+
+
+          <p id="profile_link_0" class="nhsuk-u-margin-bottom-5 nhsuk-u-margin-top-3">
+            <a id="profile_anchor_0" href="https://www.nhs.uk/services/dentist/the-dental-house/XV003819">
+              View dentist details
+              <span class="nhsuk-u-visually-hidden">for The Dental House</span>
+            </a>
+          </p>
+
+
+          <div class="nhsuk-u-margin-top-3">
+            <p>
+              <strong id="result_item_0_tag_5" class="nhsuk-tag nhsuk-tag--grey nhsuk-u-margin-top-1">Not accepting new NHS patients</strong>
+            </p>
+          </div>
+
+
+          <p id="map_outer_component_0" class="nhsuk-u-margin-bottom-0 nhsuk-u-padding-top-0 nhsuk-body-s">
+            <!-- TODO: Fix URL querystring -->
+            <a id="map_link_0" href="https://www.google.com/maps/dir/?api=1&amp;origin=53.41585540771485%2c-2.9207329750061035&amp;destination=The&#x2B;Dental&#x2B;House%2c&#x2B;6-12&#x2B;Derby&#x2B;Lane%2c&#x2B;Old&#x2B;Swan%2c&#x2B;Liverpool%2c&#x2B;Merseyside%2c&#x2B;L13&#x2B;3DL&amp;t=m" rel="noreferrer noopener" class="maplink">
+              Plan your journey<span class="nhsuk-u-visually-hidden"> to The Dental House</span> in Google Maps
+            </a>
+          </p>
+          <span id="distance_0" class="nhsuk-u-visually-hidden" aria-hidden="true">0.3</span>
+
+        </div>
+      </div>
+    </div>
+  </li>
+
+  <li id="result_item_3" class="results__item nhsuk-grid-column-full nhsuk-card-group__item">
+    <div class="nhsuk-card nhsuk-u-margin-bottom-1 nhsuk-u-margin-top-6">
+      <div class="nhsuk-card__content nhsuk-u-padding-6">
+
+        <strong class="nhsuk-tag nhsuk-tag--green">Routine check-ups</strong>
+        <strong class="nhsuk-tag nhsuk-tag--red">Urgent dental care</strong>
+
+
+        <p id="item_id_3" class="nhsuk-u-visually-hidden" aria-hidden="true">V003780</p>
+
+
+        <p id="item_org_type_id_3" class="nhsuk-u-visually-hidden" aria-hidden="true">DEN</p>
+
+
+
+        <h3 id="orgname_3" class="nhsuk-card__heading results__name nhsuk-u-padding-top-0 nhsuk-u-margin-bottom-3 nhsuk-heading-m">
+          Sheil Road Dental Practice
+        </h3>
+
+        <div class="nhsuk-card__description">
+
+
+          <p id="address_3" class="nhsuk-list nhsuk-u-margin-bottom-3">
+            74 Sheil Road, Kensington, Liverpool, Merseyside, L6 3AF
+          </p>
+
+
+
+          <p id="phone_3" class="nhsuk-list nhsuk-u-margin-bottom-3">
+            <span id="phone_3_prefix">Phone:</span>
+            <a id="phone_3_link" href="tel:&#x2B;441512633088">0151 263 3088</a>
+          </p>
+
+
+
+          <p id="profile_link_3" class="nhsuk-u-margin-bottom-5 nhsuk-u-margin-top-3">
+            <a id="profile_anchor_3" href="https://www.nhs.uk/services/dentist/sheil-road-dental-practice/XV003780">
+              View dentist details
+              <span class="nhsuk-u-visually-hidden">for Sheil Road Dental Practice</span>
+            </a>
+          </p>
+
+
+          <div class="nhsuk-u-margin-top-3">
+            <p class="nhsuk-u-font-weight-bold" id="availability_message_3">When availability allows, this dentist accepts new NHS patients if they are:</p>
+            <p>
+              <strong id="result_item_3_tag_1" class="nhsuk-tag nhsuk-tag--white nhsuk-u-margin-top-1">Children aged 17 or under</strong>
+              <strong id="result_item_3_tag_2" class="nhsuk-tag nhsuk-tag--white nhsuk-u-margin-top-1">Adults 18 or over</strong>
+              <strong id="result_item_3_tag_3" class="nhsuk-tag nhsuk-tag--white nhsuk-u-margin-top-1">Adults entitled to free dental care</strong>
+            </p>
+          </div>
+
+
+          <p id="map_outer_component_3" class="nhsuk-u-margin-bottom-0 nhsuk-u-padding-top-0 nhsuk-body-s">
+            <a id="map_link_3" href="https://www.google.com/maps/dir/?api=1&amp;origin=53.41585540771485%2c-2.9207329750061035&amp;destination=74&#x2B;Sheil&#x2B;Road%2c&#x2B;Kensington%2c&#x2B;Liverpool%2c&#x2B;Merseyside%2c&#x2B;L6&#x2B;3AF&amp;t=m" rel="noreferrer noopener" class="maplink">
+              Plan your journey<span class="nhsuk-u-visually-hidden"> to Sheil Road Dental Practice</span> in Google Maps
+            </a>
+          </p>
+          <span id="distance_3" class="nhsuk-u-visually-hidden" aria-hidden="true">1</span>
+
+        </div>
+      </div>
+    </div>
+  </li>
+
+</ol>
+
+
+{% endblock %}

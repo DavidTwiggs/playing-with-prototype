@@ -1,0 +1,59 @@
+{% extends 'layout.html' %}
+
+{% from "breadcrumb/macro.njk" import breadcrumb %}
+{% from "button/macro.njk" import button %}
+{% from "input/macro.njk" import input %}
+
+{% set mainClasses = "nhsuk-main-wrapper--s" %}
+
+{% block beforeContent %}
+{{
+ breadcrumb({
+    items: [
+      {
+        href: "#",
+        text: "Home"
+      },
+      {
+        href: "/a-z",
+        text: "NHS services"
+      }
+    ]
+  })
+}}
+{% endblock %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-full">
+
+    <h1 id="main-title-h1">
+      Find a dentist
+    </h1>
+
+    <form name="ServiceSearchForm" id="service-search-form" method="post" action="find-a-dentist-results">
+
+      {{
+ input({
+        label: {
+          text: "Enter a town, city or postcode in England"
+        },
+        id: "location",
+        name: "location",
+        classes: "nhsuk-input--width-20"
+      })
+      }}
+
+      {{
+ button({
+        type: "submit",
+        text: "Search"
+      })
+      }}
+
+    </form>
+
+  </div>
+</div>
+
+{% endblock %}
