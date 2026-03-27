@@ -3,6 +3,7 @@
 {% from "breadcrumb/macro.njk" import breadcrumb %}
 {% from "warning-callout/macro.njk" import warningCallout %}
 
+{% set pageName = "Dentists near " + data.location %}
 {% set mainClasses = "nhsuk-main-wrapper--s" %}
 
 
@@ -36,7 +37,7 @@
   <div class="nhsuk-grid-column-two-thirds">
 
     <h1 id="main-title-h1">
-      Dentist near {{ data.location }}
+      {{ pageName }}
     </h1>
 
     <div id="filtering-component">
@@ -89,6 +90,8 @@
                     </div>
                   </fieldset>
                 </div>
+
+
 
                 <div id="filter-actions" class="nhsuk-u-margin-bottom-0 nhsuk-u-padding-top-2 nhsuk-u-margin-left-0 nhsuk-u-sticky-bottom nhsuk-u-justify-spaced">
                   <div id="filter-apply" class="nhsuk-u-margin-bottom-0">

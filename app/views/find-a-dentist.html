@@ -4,6 +4,7 @@
 {% from "button/macro.njk" import button %}
 {% from "input/macro.njk" import input %}
 
+{% set pageName = "Find abc dentist" %}
 {% set mainClasses = "nhsuk-main-wrapper--s" %}
 
 {% block beforeContent %}
@@ -28,7 +29,7 @@
   <div class="nhsuk-grid-column-full">
 
     <h1 id="main-title-h1">
-      Find a dentist
+      {{ pageName }}
     </h1>
 
     <form name="ServiceSearchForm" id="service-search-form" method="post" action="find-a-dentist-results">

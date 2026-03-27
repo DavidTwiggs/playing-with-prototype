@@ -5,6 +5,7 @@
 {% from "button/macro.njk" import button %}
 {% from 'inset-text/macro.njk' import insetText %}
 
+{% set pageName = "Services A to Z" %}
 {% set mainClasses = "nhsuk-main-wrapper--s" %}
 {% set dummyNhsNumber = "999 123 4567" %}
 
@@ -30,7 +31,7 @@
   <div class="nhsuk-grid-column-full">
 
 
-    <h1>Service finders A to Z</h1>
+    <h1>{{ pageName }}</h1>
     <nav class="nhsuk-u-margin-bottom-4 nhsuk-u-margin-top-4" id="nhsuk-nav-a-z" aria-label="NHS Services A to Z">
       <ol class="nhsuk-list nhsuk-u-clear nhsuk-u-margin-0">
         <li class="nhsuk-u-margin-bottom-0 nhsuk-u-float-left nhsuk-u-margin-right-1">
