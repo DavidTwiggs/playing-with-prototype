@@ -119,12 +119,12 @@
   Within 0.5 miles
 </h2>
 <ol class="grouped_results nhsuk-grid-row nhsuk-card-group nhsuk-list results service-results">
+
+  {% if data.SelectedFilter.length == 0 %}
+
   <li id="result_item_0" class="results__item nhsuk-grid-column-full nhsuk-card-group__item">
     <div class="nhsuk-card nhsuk-u-margin-bottom-1 nhsuk-u-margin-top-6">
       <div class="nhsuk-card__content nhsuk-u-padding-6">
-
-
-
 
         <p id="item_id_0" class="nhsuk-u-visually-hidden" aria-hidden="true">V003819</p>
 
@@ -180,6 +180,8 @@
       </div>
     </div>
   </li>
+
+  {% endif %}
 
   <li id="result_item_3" class="results__item nhsuk-grid-column-full nhsuk-card-group__item">
     <div class="nhsuk-card nhsuk-u-margin-bottom-1 nhsuk-u-margin-top-6">
