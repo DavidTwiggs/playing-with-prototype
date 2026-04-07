@@ -1,4 +1,4 @@
-# David Twigss - First prototype using NHS Prototype kit
+# David Twiggs - First prototype using NHS Prototype kit
 
 This is a simple demo of selected Find-A-Service pages using the NHS Prototype kit. It is not intended to be a full implementation of the NHS website, but rather a demonstration of how to use the Prototype kit to create a simple website.
 
@@ -10,7 +10,7 @@ The first page you should visit is the Services A-Z page.
 
 http://localhost:3000/a-z
 
-This is a simple demo of the A-Z of finders. It was built by copying the HTML of the live A-Z page and pasting it info a nearly blank page.
+This is a simple demo of the A-Z of finders. It was built by copying the HTML of the live A-Z page and pasting it into a nearly blank page.
 
 Note that I *have not* removed some of the un-needed settings an markup. however I have made other changes:
 
@@ -26,7 +26,7 @@ http://localhost:3000/find-a-dentist
 
 * I've removed the _Use you location_ button and related functionality.
 * You can type anything (including nothing) into the search box, there's no validation and no max-length.
-* Clicking *Serach* will take you to the (mostly) working protoype of the find-a-dentist results page.
+* Clicking *Search* will take you to the (mostly) working prototype of the find-a-dentist results page.
 
 ## Find a Dentist results page
 
@@ -37,18 +37,18 @@ http://localhost:3000/find-a-dentist-results
 * The results page will display whatever the user entered as a search location on the previous page.
 * Also the HTML page `title` on this and other pages is set to match the `h1` title.
 * The breadcrumbs use the Nunjacks macro and link back to the A-Z page and the Find-a-Dentist search page.
-* The Filter pannel works (mostly), and uses a mixture of HTML copied from the real results page, and Nunjacks macros for `checkboxes`
+* The Filter panel works (mostly), and uses a mixture of HTML copied from the real results page, and Nunjacks macros for `checkboxes`
 * The number of filters applied is real.
 * The selected filters are preserved when _Apply filter_ is clicked.
 * The _Clear filter_ link doesn't work currently.
 * The yellow `warning callout` uses the Nunjack macro, the _Your closest services ..._ is simply copied from the HTML.
 
 The results (two of them) are copies of the HTML of real results.
-* They are grouped by distace 'Within 0.5 miles'
+* They are grouped by distance 'Within 0.5 miles'
 * They contain all the hidden info about Ord-type, Org-id, etc.
 * The second result includes a mockup of the new colourful tags, but doesn't use the full HTML of the Status Indicator partial.
 * The _View dentist details_ link will work and lead to the live profiles pages.
-* The _Plan your journey ..._ links partially work, in that they function but the origin is fixed and has nothing to do with the search location. But the resutls don't either.
+* The _Plan your journey ..._ links partially work, in that they function but the origin is fixed and has nothing to do with the search location. But the results don't either.
 * I have added an `if` around the first result (because it's _Not accepting new NHS patients_) that gives the impression that the filtering works.
 
 
