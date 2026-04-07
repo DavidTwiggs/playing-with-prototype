@@ -12,11 +12,11 @@ http://localhost:3000/a-z
 
 This is a simple demo of the A-Z of finders. It was built by copying the HTML of the live A-Z page and pasting it into a nearly blank page.
 
-Note that I *have not* removed some of the un-needed settings an markup. however I have made other changes:
+Note that I *have not* removed some of the un-needed settings an markup. However I have made other changes:
 
-* I have removed all the _empty letters_ from the A-Z e.g. I, J, K, etc as these have no finders. _Does this make the A-Z less sparse?_
-* I have changed the URL of all the finders to point to the live version of this finders, so all links work.
-* The except is the Dentist finder which I have changed to point to a local working prototype version of the dentist finder page. This is because I wanted to show how to use the Prototype kit to create a simple page with a search form and results.
+* I have removed all the _empty letters_ from the A-Z e.g. I, J, K, etc. as these have no finders. _Does this make the A-Z less sparse?_
+* I have changed the URL of all the finders to point to the live version of these finders, so all links work.
+* The exception is the Dentist finder, which I have changed to point to a local working prototype version of the dentist finder page. This is because I wanted to show how to use the Prototype kit to create a simple page with a search form and results.
 
 ## Find a Dentist
 
@@ -24,7 +24,7 @@ The Dentist finder page started as a copy of the real finder HTML, but I have co
 
 http://localhost:3000/find-a-dentist
 
-* I've removed the _Use you location_ button and related functionality.
+* I've removed the _Use your location_ button and related functionality.
 * You can type anything (including nothing) into the search box, there's no validation and no max-length.
 * Clicking *Search* will take you to the (mostly) working prototype of the find-a-dentist results page.
 
