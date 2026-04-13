@@ -1,0 +1,99 @@
+{% extends 'layout.html' %}
+
+{% from "breadcrumb/macro.njk" import breadcrumb %}
+{% from "button/macro.njk" import button %}
+{% from "input/macro.njk" import input %}
+
+<!-- TODO: Set the name of this page - typically 'Find a dentist' or 'Find a doctor' -->
+{% set pageName = "FAS search page" %}
+
+{% set mainClasses = "nhsuk-ma-in-wrapper--s" %}
+
+<!-- TODO: Set the breadcrumbs for this page. Decide whether these links should be active or just placeholder e.g. '#'. -->
+{% block beforeContent %}
+{{
+ breadcrumb({
+    items: [
+      {
+        href: "#",
+        text: "Home"
+      },
+      {
+        href: "/a-z",
+        text: "NHS services"
+      }
+    ]
+  })
+}}
+{% endblock %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-full">
+
+      <!-- TODO: Top-Level components go here. -->
+
+      <h1 id="main-title-h1">
+        {{ pageName }}
+      </h1>
+
+      <!-- TODO: Set the form action. Typically this would be the filename of the results page. -->
+      <form name="ServiceSearchForm" id="service-search-form" method="post" action="">
+
+          <!-- TODO: Delete this section if this is NOT the Alcohol Addiction finder. -->
+          <p class="nhsuk-u-secondary-text-color">
+              We need this information to find alcohol addiction services in your area. We will not use it to identify or contact you.
+          </p>
+          <!-- End section -->
+
+          <!-- TODO: If this is the GP finder then make these changes:
+              maxlength to "8"
+              classes to "nhsuk-input--width-10"
+              text to "Enter a postcode in England"
+          -->
+      {{
+        input({
+                label: {
+                      text: "Enter a town, city or postcode in England"
+                },
+                id: "location",
+                name: "location",
+                classes: "nhsuk-input--width-20",
+                maxlength: "60"
+              })
+      }}
+
+      {{
+        button({
+            type: "submit",
+            text: "Search"
+        })
+      }}
+      <br>
+      {{
+         button({
+                type: "submit",
+                text: "Use your location",
+                classes: "nhsuk-button--secondary"
+        })
+      }}
+
+       <!-- TODO: Delete this section if this is NOT the Pharmacy finder. -->
+       <ul class="nhsuk-list additional-links">
+           <li><a href="#">See all online-only pharmacies.</a></li>
+           <li><a href="#">See all dispensing appliance contractors.</a></li>
+       </ul>
+       <!-- End section -->
+
+       <!-- TODO: Delete this section if thes is NOT the GP finder. -->
+       <h2 id="find_out_more_subheading">Find out more about registering with a GP surgery</h2>
+       <p class="nhsuk-u-margin-bottom-4"><a href="https://www.nhs.uk/nhs-services/gps/how-to-register-with-a-gp-surgery/">How to register with a GP surgery</a></p>
+       <!-- End section -->
+
+       <!-- TODO: Bottom-Level components go here. -->
+
+       </form>
+
+  </div>
+</div>
+{% endblock %}
