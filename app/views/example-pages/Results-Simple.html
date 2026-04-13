@@ -1,0 +1,159 @@
+{% extends 'layout.html' %}
+
+<!-- TODO: Set the name of this page - typically what the finder is searching for. -->
+{% set pageName = "XXXX near " + data.location  %}
+
+{% set mainClasses = "nhsuk-ma-in-wrapper--s" %}
+
+<!-- TODO:
+  Set the breadcrumbs for this page.
+  Decide whether these links should be active or just placeholder e.g. '#'.
+  Typically the final breadcrumb is a link back to the search page.
+  -->
+{% block beforeContent %}
+{{
+ breadcrumb({
+    items: [
+      {
+        href: "#",
+        text: "Home"
+      },
+      {
+        href: "#",
+        text: "NHS services"
+      },
+      {
+        href: "#",
+        text: "New search"
+      }
+    ]
+  })
+}}
+{% endblock %}
+
+{% block content %}
+
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-full">
+    <h1 id="main-title-h1">
+      {{ pageName }}
+    </h1>
+  </div>
+</div>
+
+<div class="nhsuk-grid-row">
+  <div id="main-results-section" class="results nhsuk-grid-column-two-thirds">
+
+    <!-- TODO: Top-Level components go here. -->
+
+    <!-- TODO: Pre-Results components go here. -->
+    <p>Your closest services are listed first</p>
+
+    <!-- TODO: Repeat this block for each Distance group. Standard distances are: 0.5 miles, 1 mile, 2 miles, 5 miles, 8 miles, 10 miles, 12, 15, 18, etc. -->
+    <h2 class="grouping__name nhsuk-heading-l nhsuk-u-margin-top-7 nhsuk-u-margin-bottom-0 nhsuk-u-padding-top-0">
+      Within 0.5 miles
+    </h2>
+
+    <ol class="grouped_results nhsuk-grid-row nhsuk-card-group nhsuk-list results service-results">
+
+      <!-- TODO: Repeat this block for each result in this distance group. -->
+      <li class="results__item nhsuk-grid-column-full nhsuk-card-group__item">
+        <div class="nhsuk-card nhsuk-u-margin-bottom-1 nhsuk-u-margin-top-6">
+          <div class="nhsuk-card__content nhsuk-u-padding-6">
+
+            <h3 id="@id" class="nhsuk-card__heading results__name nhsuk-u-padding-top-0 nhsuk-u-margin-bottom-3 nhsuk-heading-m">
+              <!-- TODO: Set this text to the organisation name. -->
+            </h3>
+
+            <div class="nhsuk-card__description">
+
+              <p class="nhsuk-list nhsuk-u-margin-bottom-3">
+                <!-- TODO: Set this text to the full address. -->
+              </p>
+
+              <p class="nhsuk-list nhsuk-u-margin-bottom-3">
+                <span>Phone:</span>
+                <!-- TODO: Set the phonenumber here without spaces. -->
+                <a href="tel:">
+                  <!-- TODO: Set the phone number here with spaces. -->
+                </a>
+              </p>
+
+              <p class="nhsuk-u-margin-bottom-5 nhsuk-u-margin-top-3">
+                <!-- TODO: Set the href to the Profile page URL -->
+                <a href="">
+                  <!-- TODO: Decide if this is the right way to describe this profile link. -->
+                  View organisation details
+                  <span class="nhsuk-u-visually-hidden">
+                    for
+                    <!-- TODO: Set this text to the organisation name. -->
+                  </span>
+                </a>
+              </p>
+
+              <p class="nhsuk-u-margin-bottom-0 nhsuk-u-padding-top-0 nhsuk-body-s">
+                <!-- TODO: Change the href if you want a more realistic link. -->
+                <a href="https://www.google.com/maps/dir/?api=1&amp;origin=53.41585540771485%2c-2.9207329750061035&amp;destination=Municipal+Buildings%2c+Dale+Street%2c+Liverpool%2c+L2+2DH&amp;t=m" rel="noreferrer noopener" class="maplink">
+                  Plan your journey<span class="nhsuk-u-visually-hidden">
+                    to
+                    <!-- TODO: Set this text to the organisation name. -->
+                  </span> in Google Maps
+                </a>
+              </p>
+
+
+            </div>
+          </div>
+        </div>
+      </li>
+      <!-- End of result -->
+      <!-- TODO: Repeat this block for each result in this distance group. Set these for each result. -->
+      {% set orgname = "Abc Def" %}
+      {% set address = "123, High Lane, Big town, L12 3GS" %}
+      {% set phoneWithSpaces = "0121 234 5678" %}
+      {% set profileUrl = "https://www.nhs.uk/services/service-directory/halton-borough-council/N10956894?gsdServiceId=1918" %}
+      <li class="results__item nhsuk-grid-column-full nhsuk-card-group__item">
+        <div class="nhsuk-card nhsuk-u-margin-bottom-1 nhsuk-u-margin-top-6">
+          <div class="nhsuk-card__content nhsuk-u-padding-6">
+
+            <h3 id="@id" class="nhsuk-card__heading results__name nhsuk-u-padding-top-0 nhsuk-u-margin-bottom-3 nhsuk-heading-m">
+              {{ orgname}}
+            </h3>
+
+            <div class="nhsuk-card__description">
+              <p class="nhsuk-list nhsuk-u-margin-bottom-3">{{ address }}</p>
+
+              <p class="nhsuk-list nhsuk-u-margin-bottom-3">
+                <span>Phone:</span>
+                <a href="tel:{{ phoneWithSpaces | replace(" ", "") }}">{{ phoneWithSpaces }}</a>
+              </p>
+
+              <p class="nhsuk-u-margin-bottom-5 nhsuk-u-margin-top-3">
+                <a href="{{ profileUrl }}">
+                  View organisation details <span class="nhsuk-u-visually-hidden">for {{ orgname }}</span>
+                </a>
+              </p>
+
+              <p class="nhsuk-u-margin-bottom-0 nhsuk-u-padding-top-0 nhsuk-body-s">
+                <!-- TODO: Change the href if you want a more realistic link. -->
+                <a href="https://www.google.com/maps/dir/?api=1&amp;origin=53.41585540771485%2c-2.9207329750061035&amp;destination={{ address | replace(" ", "+") }}&amp;t=m" rel="noreferrer noopener" class="maplink">
+                  Plan your journey <span class="nhsuk-u-visually-hidden">to {{ orgname }}</span> in Google Maps
+                </a>
+              </p>
+
+            </div>
+
+          </div>
+        </div>
+      </li>
+      <!-- End of result -->
+
+
+    </ol>
+    <!-- End of distance group -->
+
+   <!-- TODO: Bottom-Level components go here. -->
+
+  </div>
+</div>
+{% endblock %}

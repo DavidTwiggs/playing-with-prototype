@@ -68,3 +68,4 @@ coverage
 
 # ESlint cache
 .cache
+/.vs

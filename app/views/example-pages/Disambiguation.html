@@ -1,0 +1,74 @@
+{% extends 'layout.html' %}
+
+<!-- TODO: Set the name of this page - typically 'Find a dentist' or 'Find a doctor' -->
+{% set pageName = "FAS search page - We cannot find '" + data.location + "'" %}
+
+{% set mainClasses = "nhsuk-ma-in-wrapper--s" %}
+
+<!-- TODO:
+  Set the breadcrumbs for this page.
+  Decide whether these links should be active or just placeholder e.g. '#'.
+  Typically the final breadcrumb is a link back to the search page.
+  -->
+{% block beforeContent %}
+{{
+ breadcrumb({
+    items: [
+      {
+        href: "#",
+        text: "Home"
+      },
+      {
+        href: "#",
+        text: "NHS services"
+      },
+      {
+        href: "#",
+        text: "New search"
+      }
+    ]
+  })
+}}
+{% endblock %}
+
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-full">
+
+    <h1 class="header-word-wrap">
+      <!-- TODO: Set the correct number of results found. This is currently set to 20 as an example. -->
+      We found 20 places that match '{{ data.location }}'
+    </h1>
+
+  </div>
+</div>
+
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-two-thirds">
+
+    <p>Choose one of the following:</p>
+    <ul class="nhsuk-list">
+
+        <!-- TODO: Repeat this list item for each result found. -->
+        <li>
+            <!-- TODO: Set the href to the filename of the result page. -->
+            <a href="#" class="link">
+                <!-- TODO: Set this text to suggested placename. -->
+                Place name, County name, First part of postcode
+            </a>
+        </li>
+        <!-- End list item -->
+
+     </ul>
+
+    <p>
+        <!-- TODO: Set the href to the filename of the search page. -->
+        <a href="#">
+            None of these - try another town, city or postcode
+        </a>
+    </p>
+
+  </div>
+</div>
+{% endblock %}

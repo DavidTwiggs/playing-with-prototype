@@ -1,0 +1,51 @@
+{% extends 'layout.html' %}
+
+<!-- TODO: Set the name of this page - typically 'Find a dentist' or 'Find a doctor' -->
+{% set pageName = "FAS search page - We cannot find '" + data.location + "'" %}
+
+{% set mainClasses = "nhsuk-ma-in-wrapper--s" %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-full">
+
+    <h1 class="header-word-wrap">
+      We cannot find '{{ data.location }}'
+    </h1>
+
+  </div>
+</div>
+
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-two-thirds">
+
+    <p>If the place you searched for is in England, you could:</p>
+    <ul>
+      <li>check the spelling and try again</li>
+      <li>try a different place name</li>
+    </ul>
+
+    <p id="non_england_explanation_text">If you're not in England, you need to check with your local health service, such as:</p>
+    <ul class="nhsuk-list nhsuk-list--bullet nhsuk-u-padding-bottom-4">
+      <li id="scotland-link" class="non-english-service-link">
+        <a href="https://www.nhs24.scot/">NHS 24 Scotland</a> for services in Scotland
+      </li>
+      <li id="wales-link" class="non-english-service-link">
+        <a href="https://111.wales.nhs.uk/">NHS 111 Wales</a> for services in Wales
+      </li>
+      <li id="northern-ireland-link" class="non-english-service-link">
+        <a href="https://online.hscni.net/">HSCNI Online</a> for services in Northern Ireland
+      </li>
+    </ul>
+
+    <p>
+      <!-- TODO: Set the href to the filename of the search page. -->
+      <a asp-controller="Finder" href="#" data-nhsappBacklink>
+        <!-- TODO: Set this text to the name of the finder. -->
+        Back to find your nearest XXXX
+      </a>
+    </p>
+
+  </div>
+</div>
+{% endblock %}
